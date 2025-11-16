@@ -1,0 +1,6 @@
+# Required dependencies
+pandas
+
+# Optional dependencies
+matplotlib
+scikit-learn
