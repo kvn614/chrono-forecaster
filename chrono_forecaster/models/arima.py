@@ -1,12 +1,19 @@
-from statsmodels.tsa.arima.model import ARIMA
+import pandas as pd
+from statsmodels.tsa.arima.model import ARIMA as stats_arima
 
-class ARIMAModel:
-    def __init__(self, order):
-        self.order = order
-    
+class ARIMA:
+    def __init__(self, p, d, q):
+        self.p = p
+        self.d = d
+        self.q = q
+        self.model = None
+
     def fit(self, data):
-        self.model = ARIMA(data, order=self.order)
+        self.model = stats_arima(data, order=(self.p, self.d, self.q))
         self.model_fit = self.model.fit()
-    
+
     def forecast(self, steps):
-        return self.model_fit.forecast(steps=steps)
+        if self.model_fit:
+            return self.model_fit.forecast(steps=steps)
+        else:
+            raise Exception('Model not fitted yet')
